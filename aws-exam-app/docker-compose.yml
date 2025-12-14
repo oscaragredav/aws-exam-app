@@ -1,0 +1,18 @@
+services:
+  db:
+    image: mongo:latest
+    container_name: db
+    ports:
+      - "27017:27017"
+
+  backend:
+    build: ./backend
+    container_name: backend
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      - MONGODB_URL=mongodb://db:27017
+    volumes:
+      - ./backend:/app
